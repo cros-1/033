@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>قطاع عمليات وسط الرياض</title>
+
+  <!-- خطوط من Google Fonts (تعمل إذا المتصفح متصل بالإنترنت) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Inter:wght@400;700;900&family=Roboto:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
     :root{
       --page-bg: #0f1724;
@@ -82,10 +86,11 @@
 
     footer{padding:12px 18px; text-align:center; color:var(--muted); font-size:13px}
 
-    /* showcase */
-    #showcase-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
-    .show-item{background:var(--card-bg); border-radius:10px; padding:8px; min-height:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px}
-    .show-item img{max-width:100%; max-height:130px; object-fit:cover; border-radius:8px}
+    /* showcase - عرض الصورة كاملة بدون خلفية */
+    #showcase-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; align-items:start}
+    .show-item{ /* لا خلفية صريحة، فقط محاذاة الصورة */ display:flex; flex-direction:column; align-items:center; gap:8px; min-height:160px; padding:6px; border-radius:8px; }
+    .show-item img{width:100%; height:auto; object-fit:contain; border-radius:4px; background:transparent}
+    .img-dim{color:var(--muted); font-size:13px}
 
     /* admin modal & area */
     .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,0.6); z-index:120}
@@ -130,8 +135,8 @@
           <div class="title">قطاع عمليات وسط الرياض</div>
         </div>
 
-        <div class="card ad-bar" style="align-items:center">
-          <div class="ad-label">إعلانات</div>
+        <div id="ad-container" class="card ad-bar" style="align-items:center">
+          <div id="ad-label" class="ad-label">إعلانات</div>
           <div style="flex:1; overflow:hidden">
             <div id="adText" class="ad-marquee">لا توجد إعلانات حالياً — افتح لوحة التحكم لإدارة شريط الإعلانات</div>
           </div>
@@ -152,9 +157,12 @@
           <div id="showcase-grid" class="mb" style="margin-top:12px">
             <!-- images -->
           </div>
-          <div class="small" style="margin-top:8px">
-            توصية المقاس: <strong>1200 x 800</strong> بكسل (3:2). استخدم WebP/JPEG أقل من 300KB. الحدّ المعقول لصور اللوحة: 3-8 صور للحفاظ على سعة التخزين.
+
+          <!-- الملاحظة: توصية المقاس مخفية في العرض العام -->
+          <div id="showcase-note" class="small" style="margin-top:8px; display:none">
+            توصية المقاس: <strong>1200 x 800</strong> بكسل (3:2). استخدم WebP/JPEG أقل من 300KB.
           </div>
+
         </div>
       </section>
 
@@ -163,7 +171,6 @@
         <div class="card">
           <h3 style="margin:0;color:var(--accent)">لوحة التحكم</h3>
           <div style="margin-top:12px" id="admin-area">
-
             <div class="admin-layout">
               <div class="admin-nav">
                 <button data-tab="appearance">المظهر (ألوان، خط)</button>
@@ -177,7 +184,6 @@
               </div>
 
               <div style="min-height:240px">
-
                 <div id="tab-appearance" class="tab" style="display:none">
                   <div class="field">
                     <label>لون الصفحة (خلفية)</label>
@@ -207,6 +213,10 @@
                     <label>اختيار الخط</label>
                     <select id="inp-font">
                       <option value='"Segoe UI", Tahoma, Arial, "Noto Sans", sans-serif'>System UI</option>
+                      <option value='Cairo, "Segoe UI", Arial'>Cairo (عربي)</option>
+                      <option value='Tajawal, "Segoe UI", Arial'>Tajawal (عربي)</option>
+                      <option value='Roboto, "Segoe UI", Arial'>Roboto</option>
+                      <option value='Inter, "Segoe UI", Arial'>Inter</option>
                       <option value='Georgia, "Times New Roman", serif'>Serif - Georgia</option>
                       <option value='"Courier New", Courier, monospace'>Monospace</option>
                     </select>
@@ -247,6 +257,10 @@
                     <button class="btn" id="save-ads">حفظ</button>
                     <button class="btn ghost" id="clear-ads">مسح</button>
                   </div>
+                  <div class="small" style="margin-top:8px">
+                    ملاحظة مشرف: توصية المقاس والحد الأقصى للحجم تظهر هنا لتوجيه المشرفين عند رفع الصور.
+                    <div style="margin-top:6px">توصية: <strong>1200 × 800</strong> بكسل (3:2). استخدم WebP/JPEG أقل من 300KB. يُنصح بعدد 3-8 صور.</div>
+                  </div>
                 </div>
 
                 <div id="tab-showcase" class="tab" style="display:none">
@@ -256,7 +270,7 @@
                   </div>
                   <div class="row" style="margin-bottom:8px"><button class="btn" id="upload-showcase">رفع</button></div>
                   <div class="field">
-                    <label>الصور الحالية</label>
+                    <label>الصور الحالية (يمكن الحذف من هنا فقط)</label>
                     <div id="showcase-list" class="small"></div>
                   </div>
                 </div>
@@ -293,7 +307,6 @@
 
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -319,7 +332,7 @@
 
 <script>
 /* ===== Defaults and storage ===== */
-const STORAGE_KEY = 'ops-wa-center-v2';
+const STORAGE_KEY = 'ops-wa-center-v3';
 const DEFAULTS = {
   appearance: {
     pageBg: '#0f1724',
@@ -337,7 +350,7 @@ const DEFAULTS = {
     {title: 'تبديل المناوبات', url:'#', icon: '🔄'},
     {title: 'الاقتراحات', url:'#', icon: '💡'}
   ],
-  ads: { text: 'لا توجد إعلانات حالياً — افتح لوحة التحكم لإدارة شريط الإعلانات', mode:'marquee' },
+  ads: { text: '', mode:'marquee' }, // note: default empty -> ad-label مخفي
   showcase: [],
   auth: { user: 'admin', passHash: null }
 };
@@ -403,14 +416,26 @@ function renderLinks(){
   });
 }
 
-/* Render ads */
+/* Render ads and hide "إعلانات" label if empty */
 function renderAds(){
   const el = document.getElementById('adText'); if(!el) return;
-  el.textContent = state.ads.text || '';
-  if(state.ads.mode === 'static') el.style.animation = 'none'; else el.style.animation = '';
+  const label = document.getElementById('ad-label');
+  const container = document.getElementById('ad-container');
+  const txt = (state.ads && state.ads.text) ? state.ads.text.trim() : '';
+  el.textContent = txt || '';
+  if(!txt){
+    // hide label and reduce container to minimal height (or hide whole bar)
+    if(label) label.style.display = 'none';
+    // if no ad text - hide marquee area
+    container.style.display = 'none';
+  } else {
+    if(label) label.style.display = '';
+    container.style.display = '';
+    if(state.ads.mode === 'static') el.style.animation = 'none'; else el.style.animation = '';
+  }
 }
 
-/* Render showcase */
+/* Render showcase: show images full, no background; show dimensions; no delete button here */
 function renderShowcase(){
   const grid = document.getElementById('showcase-grid'); if(!grid) return;
   grid.innerHTML = '';
@@ -419,9 +444,17 @@ function renderShowcase(){
   }
   state.showcase.forEach((d,i)=>{
     const item = document.createElement('div'); item.className='show-item';
-    const img = document.createElement('img'); img.src = d; item.appendChild(img);
-    const del = document.createElement('button'); del.textContent='حذف'; del.className='btn ghost'; del.onclick=()=>{ if(confirm('حذف الصورة؟')){ state.showcase.splice(i,1); saveState(); renderShowcase(); renderShowcaseList(); } };
-    item.appendChild(del);
+    const img = document.createElement('img'); img.src = d; img.alt = 'showcase-image-'+(i+1);
+    // after load, measure dimensions
+    img.addEventListener('load', ()=>{
+      const w = img.naturalWidth, h = img.naturalHeight;
+      // show dimension element (replace if exists)
+      let dim = item.querySelector('.img-dim');
+      if(!dim){ dim = document.createElement('div'); dim.className='img-dim'; item.appendChild(dim); }
+      dim.textContent = `مقاس الصورة: ${w} × ${h} بكسل`;
+    });
+    item.appendChild(img);
+    // Note: no delete/edit button shown here per requirement
     grid.appendChild(item);
   });
 }
@@ -441,7 +474,7 @@ function renderLinksList(){
   const wrap = document.getElementById('links-list'); if(!wrap) return; wrap.innerHTML='';
   state.links.forEach((l,idx)=>{
     const row = document.createElement('div'); row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center'; row.style.marginBottom='8px';
-    const left = document.createElement('div'); left.style.textAlign='right'; left.innerHTML = `<strong>${idx+1}. ${l.title}</strong> <div style="color:var(--muted); font-size:13px">${l.url}</div>`;
+    const left = document.createElement('div'); left.style.textAlign='right'; left.innerHTML = `<strong>${idx+1}. ${l.title}</strong> <div style="color:var(--muted); font-size:13px">${l.url}</div>` + (l.icon? `<div style="color:var(--muted); font-size:13px">أيقونة: ${l.icon}</div>` : '');
     const right = document.createElement('div');
     const edit = document.createElement('button'); edit.textContent='تعديل'; edit.className='btn ghost'; edit.onclick = ()=>{
       const t = prompt('اسم الرابط', l.title); if(t==null) return;
@@ -457,7 +490,7 @@ function renderLinksList(){
   });
 }
 
-/* Showcase list in admin */
+/* Showcase list in admin (can delete) */
 function renderShowcaseList(){
   const wrap = document.getElementById('showcase-list'); if(!wrap) return; wrap.innerHTML='';
   if(!state.showcase || state.showcase.length===0){ wrap.textContent='لا توجد صور.'; return; }
@@ -473,7 +506,7 @@ function renderShowcaseList(){
 function showPage(name){
   if(name === 'admin' && !isAdmin){
     document.getElementById('modal-login').classList.add('open');
-    // prevent showing admin
+    // prevent showing admin until login
     document.getElementById('page-home').style.display='';
     document.getElementById('page-showcase').style.display='none';
     document.getElementById('page-admin').style.display='none';
@@ -549,7 +582,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     state.ads.mode = document.getElementById('ads-mode').value;
     saveState(); renderAds(); alert('تم حفظ الإعلان');
   };
-  document.getElementById('clear-ads').onclick = ()=>{ if(confirm('مسح الإعلان؟')){ state.ads.text = DEFAULTS.ads.text; saveState(); renderAds(); document.getElementById('ads-text').value = state.ads.text; } };
+  document.getElementById('clear-ads').onclick = ()=>{ if(confirm('مسح الإعلان؟')){ state.ads.text = ''; saveState(); renderAds(); document.getElementById('ads-text').value = state.ads.text; } };
 
   // showcase upload
   document.getElementById('upload-showcase').onclick = ()=>{
@@ -596,10 +629,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
   applyAppearance();
 });
 
-// helper UI render functions accessible after changes
+/* helper UI render functions accessible after changes */
 function renderShowcaseList(){ const wrap = document.getElementById('showcase-list'); if(!wrap) return; wrap.innerHTML=''; if(!state.showcase||state.showcase.length===0){ wrap.textContent='لا توجد صور.'; return; } state.showcase.forEach((d,i)=>{ const el = document.createElement('div'); el.style.display='flex'; el.style.justifyContent='space-between'; el.style.alignItems='center'; el.style.marginBottom='8px'; el.innerHTML = `<div>صورة ${i+1}</div>`; const btn = document.createElement('button'); btn.textContent='حذف'; btn.className='btn ghost'; btn.onclick = ()=>{ if(confirm('حذف الصورة؟')){ state.showcase.splice(i,1); saveState(); renderShowcase(); renderShowcaseList(); } }; el.appendChild(btn); wrap.appendChild(el); }); }
 
-// initialize defaults immediately (so modal uses correct default pass)
+// ensure defaults and initial render at load time
 initDefaults();
 applyAppearance();
 renderLinks();
@@ -612,3 +645,4 @@ renderShowcaseList();
 
 </body>
 </html>
+        
